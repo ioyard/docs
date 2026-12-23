@@ -16,5 +16,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Clone abwise for example fixtures and latest CLI
         run: git clone --depth 1 https://github.com/ioyard/abwise.git /tmp/abwise
-      - name: Run link and CLI example checks
-        run: uv run --with /tmp/abwise python scripts/smoke_docs.py /tmp/abwise/examples
+      - name: Run link, CLI example, and SQL reference checks
+        run: |
+          uv run --with /tmp/abwise python scripts/smoke_docs.py /tmp/abwise/examples
+          uv run --with /tmp/abwise --with pytest pytest tests/test_sql_reference.py -q
