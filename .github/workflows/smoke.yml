@@ -1,0 +1,20 @@
+name: Smoke-test guides
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Clone abwise for example fixtures and latest CLI
+        run: git clone --depth 1 https://github.com/ioyard/abwise.git /tmp/abwise
+      - name: Run link and CLI example checks
+        run: uv run --with /tmp/abwise python scripts/smoke_docs.py /tmp/abwise/examples
